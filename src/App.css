@@ -67,6 +67,7 @@
   margin: 0;
   font-size: 1.24rem;
   line-height: 1;
+  min-height: 1em;
   font-weight: 400;
   letter-spacing: -0.01em;
   color: rgba(173, 184, 205, 0.52);
@@ -80,6 +81,7 @@
   letter-spacing: -0.03em;
   color: #f5f7fb;
   text-shadow: 0 0 0.6px rgba(255, 255, 255, 0.58);
+  word-break: break-all;
 }
 
 .keys {
@@ -136,6 +138,10 @@
     inset 0 1px 1.5px rgba(255, 218, 165, 0.44),
     inset 0 -2px 4px rgba(114, 58, 0, 0.35),
     0 9px 16px rgba(255, 137, 0, 0.36);
+}
+
+.active-operator {
+  filter: brightness(1.14);
 }
 
 .wide {
