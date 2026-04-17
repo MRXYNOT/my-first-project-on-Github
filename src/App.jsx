@@ -1,120 +1,67 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const rows = [
+    [
+      { label: 'C', variant: 'control' },
+      { label: '+/-', variant: 'control' },
+      { label: '%', variant: 'control' },
+      { label: '÷', variant: 'operator' },
+    ],
+    [
+      { label: '7', variant: 'key' },
+      { label: '8', variant: 'key' },
+      { label: '9', variant: 'key' },
+      { label: '×', variant: 'operator' },
+    ],
+    [
+      { label: '4', variant: 'key' },
+      { label: '5', variant: 'key' },
+      { label: '6', variant: 'key' },
+      { label: '−', variant: 'operator' },
+    ],
+    [
+      { label: '1', variant: 'key' },
+      { label: '2', variant: 'key' },
+      { label: '3', variant: 'key' },
+      { label: '+', variant: 'operator' },
+    ],
+    [
+      { label: '0', variant: 'key wide' },
+      { label: '.', variant: 'key' },
+      { label: '=', variant: 'operator' },
+    ],
+  ]
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="scene">
+      <div className="ring ring-top" aria-hidden="true" />
+      <div className="ring ring-bottom" aria-hidden="true" />
 
-      <div className="ticks"></div>
+      <section className="calculator" aria-label="Calculator UI">
+        <header className="display">
+          <p className="expression">4,900 + 15,910</p>
+          <h1 className="result">20,810</h1>
+        </header>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
+        <div className="keys" role="group" aria-label="Calculator buttons">
+          {rows.map((row, rowIndex) => (
+            <div className="row" key={rowIndex}>
+              {row.map((button, buttonIndex) => (
+                <button
+                  type="button"
+                  key={`${button.label}-${rowIndex}-${buttonIndex}`}
+                  className={`btn ${button.variant}`}
+                  aria-label={button.label}
                 >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+                  {button.label}
+                </button>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
