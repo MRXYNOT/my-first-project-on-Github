@@ -16,6 +16,7 @@ const LABEL_BY_OPERATOR = {
 }
 
 const DIGIT_LIMIT = 12
+const HISTORY_LIMIT = 12
 
 const BUTTON_ROWS = [
   [
@@ -123,6 +124,8 @@ function buildExpression(stored, operator, current, includeCurrent = false) {
 
 function App() {
   const [calc, setCalc] = useState(INITIAL_STATE)
+  const [history, setHistory] = useState([])
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
 
   const displayValue = useMemo(
     () => formatDisplayValue(calc.display),
@@ -133,6 +136,18 @@ function App() {
     ...INITIAL_STATE,
     display: nextDigit,
   })
+
+  const addToHistory = (expression, result) => {
+    setHistory((previous) => {
+      const nextItem = {
+        id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        expression,
+        result,
+      }
+
+      return [nextItem, ...previous].slice(0, HISTORY_LIMIT)
+    })
+  }
 
   const handleDigit = (digit) => {
     setCalc((prev) => {
@@ -331,39 +346,42 @@ function App() {
   }
 
   const handleEquals = () => {
-    setCalc((prev) => {
-      if (prev.isError || prev.operator === null || prev.stored === null) {
-        return prev
-      }
+    if (
+      calc.isError ||
+      calc.operator === null ||
+      calc.stored === null ||
+      calc.overwrite
+    ) {
+      return
+    }
 
-      if (prev.overwrite) {
-        return prev
-      }
+    const left = calc.stored
+    const right = Number(calc.display)
+    const result = calculate(left, right, calc.operator)
+    const expression = `${formatDisplayValue(numberToRawString(left))} ${LABEL_BY_OPERATOR[calc.operator]} ${formatDisplayValue(calc.display)}`
 
-      const left = prev.stored
-      const right = Number(prev.display)
-      const result = calculate(left, right, prev.operator)
-      const expression = `${formatDisplayValue(numberToRawString(left))} ${LABEL_BY_OPERATOR[prev.operator]} ${formatDisplayValue(prev.display)}`
-
-      if (result === null) {
-        return {
-          ...INITIAL_STATE,
-          display: 'Error',
-          expression,
-          overwrite: true,
-          isError: true,
-        }
-      }
-
-      return {
-        ...prev,
-        display: numberToRawString(result),
-        stored: null,
-        operator: null,
-        overwrite: true,
+    if (result === null) {
+      addToHistory(expression, 'Error')
+      setCalc({
+        ...INITIAL_STATE,
+        display: 'Error',
         expression,
-      }
-    })
+        overwrite: true,
+        isError: true,
+      })
+      return
+    }
+
+    const resultRaw = numberToRawString(result)
+    addToHistory(expression, formatDisplayValue(resultRaw))
+    setCalc((previous) => ({
+      ...previous,
+      display: resultRaw,
+      stored: null,
+      operator: null,
+      overwrite: true,
+      expression,
+    }))
   }
 
   const handleButtonPress = (label) => {
@@ -406,8 +424,75 @@ function App() {
     <main className="scene">
       <div className="ring ring-top" aria-hidden="true" />
       <div className="ring ring-bottom" aria-hidden="true" />
+      <div className="brand-mark" aria-hidden="true" data-text="iCalculator">
+        <span className="brand-word">iCalculator</span>
+      </div>
 
       <section className="calculator" aria-label="Calculator UI">
+        <button
+          type="button"
+          className={`history-toggle ${isHistoryOpen ? 'open' : ''}`.trim()}
+          aria-label="Show calculation history"
+          aria-expanded={isHistoryOpen}
+          aria-controls="history-panel"
+          onClick={() => setIsHistoryOpen((previous) => !previous)}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            role="presentation"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M3 12a9 9 0 1 0 2.64-6.36M3 4v4h4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.85"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M12 7.2v5.1l3.75 2.05"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.85"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
+        <aside
+          id="history-panel"
+          className={`history-panel ${isHistoryOpen ? 'open' : ''}`.trim()}
+          aria-hidden={!isHistoryOpen}
+        >
+          <div className="history-head">
+            <p className="history-title">History</p>
+            {history.length > 0 ? (
+              <button
+                type="button"
+                className="history-clear"
+                onClick={() => setHistory([])}
+              >
+                Clear
+              </button>
+            ) : null}
+          </div>
+          {history.length === 0 ? (
+            <p className="history-empty">No calculations yet.</p>
+          ) : (
+            <ul className="history-list">
+              {history.map((item) => (
+                <li className="history-item" key={item.id}>
+                  <p className="history-expression">{item.expression}</p>
+                  <p className="history-result">{item.result}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </aside>
+
         <header className="display">
           <p className="expression">{calc.expression || '\u00A0'}</p>
           <h1 className="result">{displayValue}</h1>

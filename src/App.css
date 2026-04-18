@@ -32,6 +32,29 @@
   left: -5.5rem;
 }
 
+.brand-mark {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-9deg);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.brand-mark::after {
+  content: none;
+}
+
+.brand-word {
+  display: block;
+  font-size: clamp(3.2rem, 13vw, 8.2rem);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  color: rgba(64, 74, 95, 0.34);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
 .calculator {
   position: relative;
   z-index: 1;
@@ -43,6 +66,148 @@
   box-shadow:
     0 2.5rem 4rem rgba(12, 17, 26, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.history-toggle {
+  position: absolute;
+  z-index: 4;
+  top: 0.92rem;
+  right: 0.92rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  border: 0;
+  border-radius: 999px;
+  color: rgba(222, 230, 246, 0.95);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    160deg,
+    rgba(110, 123, 147, 0.7),
+    rgba(52, 63, 87, 0.72)
+  );
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.16),
+    inset 0 -2px 3px rgba(13, 20, 35, 0.36),
+    0 8px 14px rgba(9, 13, 24, 0.4);
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.history-toggle svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.history-toggle:hover {
+  filter: brightness(1.08);
+}
+
+.history-toggle:active {
+  transform: translateY(1px);
+}
+
+.history-toggle.open {
+  color: #fff6ea;
+  background: linear-gradient(160deg, #ff9f0f 0%, #ff8c00 54%, #e37b00 100%);
+}
+
+.history-panel {
+  position: absolute;
+  z-index: 5;
+  top: 4.05rem;
+  right: 0.92rem;
+  width: min(15rem, calc(100% - 1.84rem));
+  max-height: 15.2rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(174, 190, 220, 0.18);
+  padding: 0.68rem;
+  background: rgba(9, 15, 28, 0.92);
+  box-shadow: 0 14px 30px rgba(6, 10, 19, 0.5);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.history-panel.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.58rem;
+}
+
+.history-title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(223, 231, 246, 0.9);
+}
+
+.history-clear {
+  border: 0;
+  padding: 0.18rem 0.42rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: rgba(255, 166, 53, 0.97);
+  cursor: pointer;
+  background: rgba(255, 154, 26, 0.12);
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  max-height: 12.2rem;
+  overflow: auto;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 0.42rem;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: rgba(168, 181, 209, 0.34);
+  border-radius: 999px;
+}
+
+.history-item {
+  border-radius: 0.76rem;
+  padding: 0.5rem 0.62rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.history-expression {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: rgba(182, 194, 219, 0.78);
+}
+
+.history-result {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: rgba(244, 248, 255, 0.96);
+}
+
+.history-empty {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: rgba(177, 189, 214, 0.86);
 }
 
 .calculator::before {
@@ -171,9 +336,42 @@
     left: -3.9rem;
   }
 
+  .brand-mark {
+    top: 6%;
+    transform: translateX(-50%) rotate(-7deg);
+  }
+
+  .brand-mark::after {
+    content: none;
+  }
+
+  .brand-word {
+    letter-spacing: 0.08em;
+    color: rgba(64, 74, 95, 0.3);
+  }
+
   .calculator {
     border-radius: 2.2rem;
     padding: 1.2rem 0.75rem 0.75rem;
+  }
+
+  .history-toggle {
+    top: 0.76rem;
+    right: 0.76rem;
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+
+  .history-toggle svg {
+    width: 1.32rem;
+    height: 1.32rem;
+  }
+
+  .history-panel {
+    right: 0.76rem;
+    top: 3.65rem;
+    width: min(14.6rem, calc(100% - 1.52rem));
+    max-height: 13.4rem;
   }
 
   .display {
