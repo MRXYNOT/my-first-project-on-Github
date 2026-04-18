@@ -1,51 +1,61 @@
-# iCalculator (Vite)
+# iCalculator
 
-`iCalculator` is a dark-mode calculator UI built with React + Vite, styled to match the provided design reference.
+`iCalculator` is a dark-themed calculator app built with React + Vite.
 
 ![iCalculator Preview](./preview.png)
 
 ## Features
 
-- Custom dark calculator interface
-- Functional keys: `0-9`, `.`, `+`, `−`, `×`, `÷`, `%`, `+/-`, `C`, `=`
+- Premium dark calculator UI inspired by your design reference
+- Full calculator functionality:
+  - Digits: `0-9`
+  - Operations: `+`, `−`, `×`, `÷`
+  - Utility: `.`, `%`, `+/-`, `C`, `=`
 - Live expression display above the result
+- Calculation history panel (top-right history icon)
+- History clear action
 - Division-by-zero handling (`Error`)
 - Responsive layout for desktop and mobile
 
 ## Tech Stack
 
-- React
+- React 19
 - Vite
-- CSS
+- ESLint
+- Plain CSS (no UI framework)
 
-## Getting Started
-
-1. Install dependencies:
+## Run Locally
 
 ```bash
 npm install
-```
-
-2. Start development server:
-
-```bash
 npm run dev
 ```
 
-3. Open the local URL shown in your terminal.
+Open the local URL shown in your terminal.
 
-## Available Scripts
+## Scripts
 
-- `npm run dev` - start local dev server
-- `npm run build` - create production build
-- `npm run preview` - preview production build locally
-- `npm run lint` - run ESLint
+- `npm run dev` - start development server
+- `npm run build` - build for production
+- `npm run preview` - preview production build
+- `npm run lint` - run lint checks
 
 ## Project Structure
 
 ```text
 src/
-  App.jsx      # Calculator UI + logic
-  App.css      # Calculator styling
-  index.css    # Global styles
+  App.jsx
+  App.css
+  index.css
+  components/
+    CalculatorDisplay.jsx
+    CalculatorKeypad.jsx
+    HistoryPanel.jsx
+    HistoryToggleButton.jsx
+  constants/
+    calculator.js
+  hooks/
+    useCalculator.js
+  utils/
+    calculator.js
 ```
