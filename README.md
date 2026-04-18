@@ -2,6 +2,8 @@
 
 `iCalculator` is a dark-mode calculator UI built with React + Vite, styled to match the provided design reference.
 
+![iCalculator Preview](./preview.png)
+
 ## Features
 
 - Custom dark calculator interface
